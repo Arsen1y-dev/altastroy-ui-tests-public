@@ -1,0 +1,13 @@
+allure-pytest==2.16.2
+allure-python-commons==2.16.2
+attrs==26.1.0
+execnet==2.1.2
+greenlet==3.5.6
+iniconfig==2.3.1
+packaging==26.3
+playwright==1.65.2
+pluggy==1.7.0
+Pygments==2.21.0
+pytest==9.2.0
+pytest-xdist==3.8.0
+python-dotenv==1.2.4

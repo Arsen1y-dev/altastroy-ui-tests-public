@@ -1,0 +1,32 @@
+# Виртуальное окружение Python
+.venv/
+venv/
+ENV/
+
+# Кэш Python и pytest
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Секреты и локальная конфигурация (п. 05 и 06 ТЗ)
+.env
+*.local.json
+
+# Отчёты Allure и логи
+allure-results/
+allure-report/
+logs/
+*.log
+
+# Системные файлы и IDE
+.DS_Store
+.idea/
+.vscode/
+test-results/
+playwright-report/
+screenshots/
+
+# Локальные материалы к сдаче
+/presentations/
+/ГАЙД_ДЛЯ_СДАЧИ.md

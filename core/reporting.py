@@ -37,7 +37,6 @@ def mask_param_value(key: str, value: Any) -> str:
         masked = mask_sensitive_text(str_val)
         if masked != str_val:
             return masked
-        # Маскируем середину идентификатора/контакта, оставляя крайние символы для диагностики класса ошибки
         if len(str_val) <= 3:
             return MASK_PLACEHOLDER
         return f"{str_val[:2]}***{str_val[-1:]}"

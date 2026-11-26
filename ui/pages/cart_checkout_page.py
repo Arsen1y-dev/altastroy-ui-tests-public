@@ -155,7 +155,6 @@ class CheckoutPage(BasePage):
         self.summary_total = BaseElement(page, "#step2 .cart-sec__tab-sub-val", "Итоговая стоимость товаров в заказе")
         self.submit_order_btn = BaseElement(page, "#step2 #process_order", "Кнопка отправки заказа «Оформить»")
 
-        # Элементы страницы подтверждения заказа
         self.confirmation_title = BaseElement(
             page,
             "h1.page-title, #order-confirmation-title",
@@ -208,7 +207,6 @@ class CheckoutPage(BasePage):
                     "comment": post_fields.get("comment", ""),
                 }
             )
-            # Очищаем реальную корзину сессии, как делает сервер после создания заказа
             self.page.context.request.get(f"{self.base_url}/cart/?action=clear")
 
             total_fmt = _format_rub(scenario.expected_items_total)
@@ -274,17 +272,14 @@ class CheckoutPage(BasePage):
         self.phone_input.fill_masked_phone(settings.phone_digits_10)
         self.email_input.fill(settings.test_user_email, is_secret=True)
 
-        # Способ получения — Самовывоз
         self.pickup_tab.click()
         self.pickup_address.should_contain_text(scenario.pickup_address_substring)
         self.delivery_id_input.should_have_value(scenario.delivery_id)
 
-        # Способ оплаты — При получении
         if not self.payment_upon_receipt_radio.is_checked():
             self.payment_upon_receipt_card.click()
         assert self.payment_upon_receipt_radio.is_checked(), "Радиокнопка оплаты «При получении» не выбрана."
 
-        # Комментарий и согласие на обработку персональных данных
         self.comment_input.fill(scenario.comment)
         if not self.consent_checkbox.is_checked():
             self.consent_switch_label.click()
@@ -354,6 +349,5 @@ class CheckoutPage(BasePage):
             multiplier=2.0,
         )
 
-        # Дополнительная проверка по TC-M22: после оформления корзина очищена
         cart_page = CartPage(self.page)
         cart_page.verify_empty_cart()

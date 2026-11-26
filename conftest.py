@@ -58,10 +58,9 @@ def page(request: pytest.FixtureRequest, browser_manager: BrowserSessionManager)
     Сессия, cookies, localStorage и корзина не зависят от предыдущего запуска (п. 05 ТЗ).
     """
     context, current_page = browser_manager.create_isolated_page(test_label=request.node.name)
-    request.node._playwright_page = current_page  # Сохраняем ссылку для хука скриншота при падении
+    request.node._playwright_page = current_page
     yield current_page
 
-    # Если тест упал, снимаем скриншот ДО закрытия контекста
     rep_call = getattr(request.node, "rep_call", None)
     rep_setup = getattr(request.node, "rep_setup", None)
     failed_report = rep_call if (rep_call and rep_call.failed) else (rep_setup if (rep_setup and rep_setup.failed) else None)
@@ -81,7 +80,6 @@ def pytest_runtest_makereport(item: pytest.Item, call: pytest.CallInfo[Any]) -> 
     rep = outcome.get_result()
     setattr(item, f"rep_{rep.when}", rep)
 
-    # Если тест упал ещё на этапе setup до создания страницы — фиксируем причину отсутствия скриншота
     if rep.when == "setup" and rep.failed and not hasattr(item, "_playwright_page"):
         attach_screenshot_or_reason(None, item.name)
         attach_failure_diagnostics(None, item.name, str(rep.longrepr))

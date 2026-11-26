@@ -44,29 +44,23 @@ class TestEndToEndOrder:
             }
         )
 
-        # 1. Вход: успешная авторизация пользователя и гарантия чистой корзины
         login_page = authenticate_and_prepare_clean_cart(page, start_path=DATA.catalog.path)
 
-        # 2. Поиск: ввод запроса и проверка соответствия результатов исходному кейсу
         login_page.header.search_product(scenario.search_query)
         catalog_page = CatalogPage(page)
         catalog_page.verify_search_results_and_open_product(scenario)
 
-        # 3. Карточка: проверка данных, цены и добавление нужного количества в корзину
         product_page = ProductCardPage(page)
         product_page.verify_and_add_to_cart(scenario)
 
-        # 4. Корзина: проверка товара, варианта, количества, цены и итоговой суммы
         cart_page = CartPage(page)
         cart_page.verify_cart_contents(scenario)
         cart_page.proceed_to_checkout()
 
-        # 5. Оформление: обязательные данные, способ получения, оплата, согласие и отправка формы
         checkout_page = CheckoutPage(page)
         captured_order = checkout_page.register_order_stand_interceptor(scenario)
         checkout_page.fill_and_submit_order(scenario)
 
-        # 6. Заказ: подтверждение создания, номер заказа, верный состав, итоговая сумма и пустая корзина
         checkout_page.verify_order_confirmation(scenario, captured_order)
 
     @allure.feature("Каталог и карточка товара")

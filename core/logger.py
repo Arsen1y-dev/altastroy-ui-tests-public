@@ -9,9 +9,7 @@ from core.config import PROJECT_ROOT, settings
 
 MASK_PLACEHOLDER = "***MASKED***"
 
-# Регулярные выражения для маскирования паролей, контактов (email/телефонов), токенов и cookies
 SENSITIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
-    # Пароли, токены, cookies в формате key=value или "key": "value"
     (
         re.compile(
             r"(?i)(password|passwd|pwd|secret|token|access_token|refresh_token|authorization|cookie|set-cookie|session_id|sessionid|phpsessid)"
@@ -19,17 +17,14 @@ SENSITIVE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
         ),
         rf"\1\2{MASK_PLACEHOLDER}\4",
     ),
-    # Bearer-токены
     (
         re.compile(r"(?i)(Bearer\s+)[A-Za-z0-9\-._~+/]+=*"),
         rf"\1{MASK_PLACEHOLDER}",
     ),
-    # Email-адреса (включая URL-кодированные %40)
     (
         re.compile(r"[a-zA-Z0-9_.+-]+(?:@|%40)[a-zA-Z0-9-]+\.[a-zA-Z0-9-.]+"),
         "***@***.***",
     ),
-    # Телефонные номера (+7 (999) 999-99-99, +7999..., 8 999 ...)
     (
         re.compile(r"(?<!\d)(\+7|8)[\s\-()]{0,3}\d{3}[\s\-()]{0,3}\d{3}[\s\-]{0,2}\d{2}[\s\-]{0,2}\d{2}(?!\d)"),
         "+7***MASKED***",
